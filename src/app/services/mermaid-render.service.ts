@@ -51,6 +51,15 @@ export class MermaidRenderService {
           theme: 'dark',
           securityLevel: 'strict',
           fontFamily: 'inherit',
+          // WebKit can measure a capped label fractionally below its max width,
+          // so Mermaid's exact-width check leaves the wrapper set to nowrap.
+          // Wrap the text during layout so the node is sized for every line.
+          themeCSS: `
+            span.nodeLabel, span.edgeLabel {
+              white-space: normal;
+              overflow-wrap: anywhere;
+            }
+          `,
           themeVariables: {
             primaryColor: '#322215',
             primaryTextColor: '#f6efd9',
